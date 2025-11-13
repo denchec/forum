@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Дашборд</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; margin: 0; padding: 24px; background: #f6f7f9; }
+    .container { max-width: 900px; margin: 0 auto; }
+    .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; }
+    .title { font-size: 22px; margin: 0; }
+    .card { background: #fff; border-radius: 12px; box-shadow: 0 6px 20px rgba(0,0,0,0.08); padding: 20px; }
+    .info { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .info-item { background: #f9fafb; border: 1px solid #e5e7eb; border-radius: 8px; padding: 12px; }
+    .label { color: #6b7280; font-size: 12px; margin: 0 0 6px; }
+    .value { margin: 0; font-size: 14px; }
+    form { margin: 0; }
+    .btn { background: #ef4444; color: #fff; border: 0; padding: 9px 12px; border-radius: 8px; cursor: pointer; font-size: 14px; }
+    .btn:hover { background: #dc2626; }
+    @media (max-width: 640px) {
+      .info { grid-template-columns: 1fr; }
+    }
+  </style>
+  {% if user.is_authenticated %}
+  <meta name="authenticated" content="true">
+  {% endif %}
+  {% if not user.is_authenticated %}
+  <meta name="authenticated" content="false">
+  {% endif %}
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1 class="title">Личный кабинет</h1>
+      <form method="post" action="{% url 'logout' %}">
+        {% csrf_token %}
+        <button type="submit" class="btn">Выйти</button>
+      </form>
+    </div>
+
+    <div class="card">
+      <div class="info">
+        <div class="info-item">
+          <p class="label">Username</p>
+          <p class="value">{{ user.username }}</p>
+        </div>
+        <div class="info-item">
+          <p class="label">Email</p>
+          <p class="value">{{ user.email|default:"—" }}</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
+
+

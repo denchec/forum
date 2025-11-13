@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ question.title }}</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; margin: 0; padding: 24px; background: #f6f7f9; }
+    .container { max-width: 900px; margin: 0 auto; }
+    .topbar { display: flex; justify-content: flex-end; margin-bottom: 12px; }
+    .btn-logout { background: #ef4444; color: #fff; border: 0; padding: 8px 12px; border-radius: 8px; cursor: pointer; font-size: 14px; }
+    .btn-logout:hover { background: #dc2626; }
+    .header { display: flex; gap: 12px; align-items: center; margin-bottom: 16px; }
+    .back { color: #2563eb; text-decoration: none; }
+    .card { background: #fff; border-radius: 12px; box-shadow: 0 6px 20px rgba(0,0,0,0.08); padding: 20px; margin-bottom: 16px; }
+    h1 { margin: 0 0 10px; font-size: 22px; }
+    .meta { color: #6b7280; font-size: 13px; margin-bottom: 8px; }
+    .text { white-space: pre-wrap; }
+    .actions { margin-top: 12px; display: flex; gap: 8px; flex-wrap: wrap; }
+    .btn-danger { background: #ef4444; color: #fff; border: 0; padding: 8px 12px; border-radius: 8px; cursor: pointer; font-size: 14px; }
+    .btn-danger:hover { background: #dc2626; }
+    .btn { display: inline-block; background: #2563eb; color: #fff; text-decoration: none; padding: 8px 12px; border-radius: 8px; font-size: 14px; }
+    .btn:hover { background: #1d4ed8; }
+    .answers { display: grid; gap: 12px; }
+    .answer { background: #fff; border: 1px solid #e5e7eb; border-radius: 10px; padding: 12px; }
+    .answer-text { margin: 0; white-space: pre-wrap; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="topbar">
+      <form method="post" action="{% url 'logout' %}">
+        {% csrf_token %}
+        <button type="submit" class="btn-logout">Выйти</button>
+      </form>
+    </div>
+    <div class="header">
+      <a class="back" href="{% url 'questions:list' %}">← Назад к списку</a>
+    </div>
+
+    <div class="card">
+      <h1>{{ question.title }}</h1>
+      <div class="text">{{ question.text }}</div>
+
+      <div class="actions">
+        {% if request.user.is_authenticated and request.user.id == question.user_id %}
+        <form method="post" action="{% url 'questions:delete' pk=question.pk %}">
+          {% csrf_token %}
+          <button class="btn-danger" type="submit">Удалить вопрос</button>
+        </form>
+        {% endif %}
+        <a class="btn" href="{% url 'answers:create' pk=question.pk %}">Ответить</a>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2 style="margin:0 0 10px;font-size:18px;">Ответы</h2>
+      {% if answers %}
+        <div class="answers">
+          {% for answer in answers %}
+            <div class="answer">
+              <p class="answer-text">{{ answer.text }}</p>
+              {% if request.user.is_authenticated and request.user.id == answer.user_id %}
+              <form method="post" action="{% url 'answers:delete' pk=answer.pk %}">
+                {% csrf_token %}
+                <button class="btn-danger" type="submit">Удалить</button>
+              </form>
+              {% endif %}
+            </div>
+          {% endfor %}
+        </div>
+      {% else %}
+        <p>Ответов пока нет.</p>
+      {% endif %}
+    </div>
+  </div>
+</body>
+</html>
+
+

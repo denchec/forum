@@ -1,0 +1,16 @@
+Django
+django-behaviors
+django-environ
+django-timezone-field
+djangorestframework
+djangorestframework-camel-case
+djangorestframework_simplejwt
+psycopg2-binary
+PyJWT
+python-crontab
+python-dotenv
+gunicorn
+whitenoise
+flake8
+pytest
+pytest-django

@@ -1,0 +1,27 @@
+services:
+  postgres:
+    image: postgres:15
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    env_file: ./src/.env
+    ports:
+      - "5437:5432"
+    restart: always
+
+  web:
+    image: forum-image:latest
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "8000:8000"
+    command: [ "sh", "-c", "python /app/src/manage.py migrate --noinput && python /app/src/manage.py collectstatic --noinput && gunicorn src.wsgi:application --bind 0.0.0.0:8000 --workers 3" ]
+    depends_on:
+      - postgres
+    env_file: ./src/.env
+
+volumes:
+  postgres_data:
+
+
+

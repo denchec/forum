@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Вопросы</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; margin: 0; padding: 24px; background: #f6f7f9; }
+    .container { max-width: 900px; margin: 0 auto; }
+    .topbar { display: flex; justify-content: flex-end; margin-bottom: 12px; }
+    .btn-logout { background: #ef4444; color: #fff; border: 0; padding: 8px 12px; border-radius: 8px; cursor: pointer; font-size: 14px; }
+    .btn-logout:hover { background: #dc2626; }
+    .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+    .title { margin: 0; font-size: 22px; }
+    .btn { display: inline-block; background: #2563eb; color: #fff; text-decoration: none; padding: 9px 12px; border-radius: 8px; font-size: 14px; }
+    .btn:hover { background: #1d4ed8; }
+    .list { display: grid; gap: 12px; }
+    .item { background: #fff; border: 1px solid #e5e7eb; border-radius: 10px; padding: 14px; }
+    .item a { color: #111827; text-decoration: none; font-weight: 600; }
+    .item a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="topbar">
+      <form method="post" action="{% url 'logout' %}">
+        {% csrf_token %}
+        <button type="submit" class="btn-logout">Выйти</button>
+      </form>
+    </div>
+    <div class="header">
+      <h1 class="title">Вопросы</h1>
+      <a class="btn" href="{% url 'questions:create' %}">Создать вопрос</a>
+    </div>
+
+    {% if questions %}
+      <div class="list">
+        {% for q in questions %}
+          <div class="item">
+            <a href="{% url 'questions:detail' pk=q.pk %}">{{ q.title }}</a>
+          </div>
+        {% endfor %}
+      </div>
+    {% else %}
+      <p>Пока нет вопросов.</p>
+    {% endif %}
+  </div>
+</body>
+</html>
+
+
